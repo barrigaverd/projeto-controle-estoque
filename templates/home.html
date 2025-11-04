@@ -1,0 +1,17 @@
+{% extends 'base_publica.html' %}
+{% block content %}
+    <h1>Controle de Estoque</h1>
+    <table>
+        <thead>
+            <th>Nome</th>
+            <th>Categoria</th>
+            <th>Quantidade</th>
+            <th>Preço Venda</th>
+        </thead>
+        <tbody id="corpo-tabela">
+        </tbody>
+    </table>
+{% endblock %}
+{% block script %}
+    <script src="{{ url_for('static', filename='js/main.js') }}"></script>        
+{% endblock %}
