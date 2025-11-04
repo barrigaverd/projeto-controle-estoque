@@ -1,3 +1,4 @@
+from lib2to3.pytree import convert
 from flask import Blueprint, jsonify, request
 from models import Produto, ProdutoSchema
 from extensions import db
@@ -17,19 +18,10 @@ def listar_produtos():
 
 @produto_bp.routes("", methods = ["POST"])
 def cadastrar_produto():
-    convert_json = request.get_json()
+    json_data = request.get_json()
+    convert_json = produto_shema.load(json_data)
 
-    novo_produto = Produto(
-        nome = convert_json["nome"],
-        categoria = convert_json["categoria"],
-        quantidade = convert_json["quantidade"],
-        preco_custo = convert_json["preco_custo"],
-        preco_venda = convert_json["preco_venda"]
-    )
-
-    db.session.add(novo_produto)
+    db.session.add(convert_json)
     db.session.commit()
 
-    lista_dic_produtos = produto_shema.load(novo_produto)
-
-    return jsonify(lista_dic_produtos), 201
+    return jsonify(convert_json), 201
